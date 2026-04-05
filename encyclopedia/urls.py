@@ -1,9 +1,11 @@
 from django.urls import path
+from django.views.generic.base import RedirectView
 
 from . import views
 
 urlpatterns = [
     path("", views.index, name="index"),
-    path("wiki", views.redirect_wiki),  # To fill this route void
+    path("wiki", RedirectView.as_view(url="/"), name="redirect_wiki"),  # To fill this route void
     path("wiki/<str:title>", views.entry, name="entry"),
+    path("search", views.search, name="search"),
 ]

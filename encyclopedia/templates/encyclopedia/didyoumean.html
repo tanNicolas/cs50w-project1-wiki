@@ -1,0 +1,14 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    Did you mean?
+{% endblock %}
+
+{% block body %}
+    <h1>Did you mean?</h1>
+    <ul>
+        {% for entry in possible_entries %}
+            <li><a href="{% url 'entry' title=entry  %}">{{ entry }}</a></li>
+        {% endfor %}
+    </ul>
+{% endblock %}
