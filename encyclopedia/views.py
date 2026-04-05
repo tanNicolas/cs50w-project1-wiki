@@ -1,6 +1,6 @@
 import markdown2
 from django.http import HttpRequest
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 
 from . import util
 
@@ -41,3 +41,7 @@ def entry(request: HttpRequest, title: str):
             "title": title,
         },
     )
+
+
+def redirect_wiki(_):
+    return redirect("index")
