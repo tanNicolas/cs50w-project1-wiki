@@ -35,3 +35,21 @@ def get_entry(title):
         return f.read().decode("utf-8")
     except FileNotFoundError:
         return None
+
+# I only added this helper, didn't change the functions above
+# Could've added this on views.py but I thought here would make more sense
+def get_correctly_cased_title(title: str):
+    """
+    Given a title looks for the correct casing from 3 alternatives
+    lowercased, uppercased or capitalized.
+    If no match is found returns None.
+    """
+    title_lookups = (
+        title.upper(),
+        title.lower(),
+        title.capitalize(),
+    )
+    return next(
+        (t for t in title_lookups if get_entry(t)),
+        None,
+    )

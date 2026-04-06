@@ -1,7 +1,11 @@
+import re
+
 import markdown2
 from django import forms
-from django.http import HttpRequest, HttpResponse
-from django.shortcuts import render
+from django.contrib import messages
+from django.http import HttpRequest
+from django.shortcuts import redirect, render
+from django.urls import reverse
 
 from . import util
 
@@ -24,15 +28,7 @@ def index(request):
 
 def entry(request: HttpRequest, title: str):
     # To make it case insensitive
-    title_lookups = (
-        title.upper(),
-        title.lower(),
-        title.capitalize(),
-    )
-    title_match = next(
-        (t for t in title_lookups if util.get_entry(t)),
-        None,
-    )
+    title_match = util.get_correctly_cased_title(title)
     if not title_match:
         return entry_not_found(
             request=request,
@@ -93,14 +89,47 @@ def new_page(request: HttpRequest):
         )
     posted_form = NewEntryForm(request.POST)
     if not posted_form.is_valid():
-        # TODO flash message
+        messages.add_message(
+            request,
+            messages.ERROR,
+            f"Validation Errors",
+        )
         return render(
             request,
             "encyclopedia/new-page.html",
             {"form": posted_form},
         )
-    return render(
-        request,
-        "encyclopedia/new-page.html",
-        {"form": posted_form},
+    title: str = posted_form.cleaned_data["title"]
+    content = posted_form.cleaned_data["content"]
+    entries = util.list_entries()
+    entries_lower = [e.lower() for e in entries]
+    if title.lower() in entries_lower:
+        correct_title = util.get_correctly_cased_title(title)
+        url = reverse("entry", kwargs={"title": correct_title})
+        messages.add_message(
+            request,
+            messages.ERROR,
+            f"Sorry there's already a Wiki page for {correct_title}.\
+                You can look at it <a href='{url}'>here</a>.",
+        )
+        return render(
+            request,
+            "encyclopedia/new-page.html",
+            {"form": posted_form},
+        )
+    if title.islower():
+        title = title.capitalize()  # Default to capitalized
+    content_is_titled = re.match(
+        rf"#\s{title}[\r?\n]+",
+        content,
+        re.IGNORECASE,
     )
+    if not content_is_titled:
+        content = f"# {title}\n\n{content}"  # To keep the same format across
+    util.save_entry(title=title, content=content)
+    messages.add_message(
+        request,
+        messages.SUCCESS,
+        "Wiki successfully saved and published.",
+    )
+    return redirect("entry", title=title)
