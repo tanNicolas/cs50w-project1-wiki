@@ -40,9 +40,13 @@ textarea {
 form#new-page *:not(button) {
     display: flex;
     flex-direction: column;
-    width: 70%;
+    width: auto;
 }
 
 textarea#id_content {
-    height: 500px;
+    height: 50vh;
+}
+
+div.main{
+    padding-right: 30px;
 }

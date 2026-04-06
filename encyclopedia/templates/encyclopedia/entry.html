@@ -5,5 +5,16 @@
 {% endblock %}
 
 {% block body %}
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                {% if message.level == 25 %}
+                    <div class="alert alert-success" role="alert">
+                        {{ message | safe }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    {% endif %}
     {{ md_content | safe }}
 {% endblock %}
