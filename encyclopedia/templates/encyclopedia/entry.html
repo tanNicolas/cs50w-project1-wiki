@@ -5,6 +5,7 @@
 {% endblock %}
 
 {% block body %}
+    ✏️<a href="{% url 'edit' title=title %}">Edit entry</a>
     {% if messages %}
         <div class="messages">
             {% for message in messages %}

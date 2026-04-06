@@ -37,7 +37,7 @@ textarea {
     margin-top: 5px;
 }
 
-form#new-page *:not(button) {
+form.wikiform *:not(button) {
     display: flex;
     flex-direction: column;
     width: auto;
