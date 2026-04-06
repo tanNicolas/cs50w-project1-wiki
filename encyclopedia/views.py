@@ -18,6 +18,13 @@ class NewEntryForm(forms.Form):
     )
 
 
+class EditEntryForm(forms.Form):
+    content = forms.CharField(
+        label="Content",
+        widget=forms.Textarea(),
+    )
+
+
 def index(request):
     return render(
         request,
@@ -92,7 +99,7 @@ def new_page(request: HttpRequest):
         messages.add_message(
             request,
             messages.ERROR,
-            f"Validation Errors",
+            f"Validation Errors!",
         )
         return render(
             request,
@@ -109,7 +116,7 @@ def new_page(request: HttpRequest):
         messages.add_message(
             request,
             messages.ERROR,
-            f"Sorry there's already a Wiki page for {correct_title}.\
+            f"Sorry there's already a Wiki page for <b>{correct_title}</b>.\
                 You can look at it <a href='{url}'>here</a>.",
         )
         return render(
@@ -132,4 +139,46 @@ def new_page(request: HttpRequest):
         messages.SUCCESS,
         "Wiki successfully saved and published.",
     )
+    return redirect("entry", title=title)
+
+
+def edit_page(request: HttpRequest, title: str):
+    if request.method == "GET":
+        correct_title = util.get_correctly_cased_title(title)
+        if not correct_title:
+            return entry_not_found(request, title)
+        content = util.get_entry(correct_title)
+        form = EditEntryForm(initial={"content": content})
+        return render(
+            request,
+            "encyclopedia/edit.html",
+            {"title": title, "form": form},
+        )
+    correct_title = util.get_correctly_cased_title(title)
+    if not correct_title:
+        return entry_not_found(request, title)
+    posted_form = EditEntryForm(request.POST)
+    if not posted_form.is_valid():
+        messages.add_message(
+            request,
+            messages.ERROR,
+            f"Validation Errors!",
+        )
+        return render(
+            request,
+            "encyclopedia/edit.html",
+            {"title": title, "form": posted_form},
+        )
+    updated_content = posted_form.cleaned_data["content"]
+    content_is_titled = re.match(
+        rf"#\s{title}[\r?\n]+",
+        updated_content,
+        re.IGNORECASE,
+    )
+    if not content_is_titled:
+        updated_content = (
+            f"# {title}\n\n{updated_content}"  # To keep the same format across
+        )
+    util.save_entry(title, updated_content)
+    messages.add_message(request, messages.SUCCESS, f"<b>{title}</b> entry updated.")
     return redirect("entry", title=title)
