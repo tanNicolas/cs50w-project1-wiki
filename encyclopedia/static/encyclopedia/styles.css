@@ -36,3 +36,17 @@ textarea {
 .sidebar h2 {
     margin-top: 5px;
 }
+
+form#new-page label,
+form#new-page input,
+form#new-page textarea {
+    display: flex;
+    flex-direction: column;
+    width: 70%;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+form#new-page textarea#id_content {
+    height: 400px;
+}

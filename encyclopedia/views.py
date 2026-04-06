@@ -1,9 +1,17 @@
 import markdown2
-from django.http import HttpRequest
+from django import forms
+from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render
-from django.views.generic.base import RedirectView
 
 from . import util
+
+
+class NewEntryForm(forms.Form):
+    title = forms.CharField(label="Title")
+    content = forms.CharField(
+        label="Content",
+        widget=forms.Textarea(),
+    )
 
 
 def index(request):
@@ -57,13 +65,13 @@ def search(request: HttpRequest):
         return index(request)
     title = title.strip()
     entries = util.list_entries()
-    entries = [e.lower() for e in entries]
-    if title.lower() in entries:  # To make it case insensitive again
+    entries_lower = [e.lower() for e in entries]
+    if title.lower() in entries_lower:  # To make it case insensitive
         return entry(
             request=request,
             title=title,
         )
-    possible_entries = [e for e in entries if title in e]
+    possible_entries = [e for e in entries if title.lower() in e.lower()]
     if not possible_entries:
         return entry_not_found(
             request=request,
@@ -71,6 +79,28 @@ def search(request: HttpRequest):
         )
     return render(
         request,
-        "encyclopedia/didyoumean.html",
+        "encyclopedia/did-you-mean.html",
         {"possible_entries": possible_entries},
+    )
+
+
+def new_page(request: HttpRequest):
+    if request.method == "GET":
+        return render(
+            request,
+            "encyclopedia/new-page.html",
+            {"form": NewEntryForm()},
+        )
+    posted_form = NewEntryForm(request.POST)
+    if not posted_form.is_valid():
+        # TODO flash message
+        return render(
+            request,
+            "encyclopedia/new-page.html",
+            {"form": posted_form},
+        )
+    return render(
+        request,
+        "encyclopedia/new-page.html",
+        {"form": posted_form},
     )
