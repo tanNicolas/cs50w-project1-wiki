@@ -1,4 +1,6 @@
 import re
+import random
+from urllib.parse import urlparse
 
 import markdown2
 from django import forms
@@ -181,4 +183,20 @@ def edit_page(request: HttpRequest, title: str):
         )
     util.save_entry(title, updated_content)
     messages.add_message(request, messages.SUCCESS, f"<b>{title}</b> entry updated.")
+    return redirect("entry", title=title)
+
+
+def random_page(request: HttpRequest):
+    titles = util.list_entries()
+    referer = request.META.get("HTTP_REFERER")
+    if referer:
+        # This is to avoid repeating the previous entry
+        path = urlparse(referer).path
+        if "/wiki/" in path:
+            previous_title = referer.split("/")[-1]
+            try:  # Just in case
+                titles.remove(previous_title)
+            except ValueError:
+                pass
+    title = random.choice(titles)
     return redirect("entry", title=title)
