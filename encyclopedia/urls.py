@@ -6,7 +6,7 @@ from . import views
 urlpatterns = [
     path("", views.index, name="index"),
     path("wiki/", RedirectView.as_view(pattern_name="index"), name="wiki_blank"),  # To fill this route void
-    path("wiki/<str:title>", views.entry, name="entry"),
+    path("wiki/<str:title>/", views.entry, name="entry"),
     path("search/", views.search, name="search"),
     path("new-page/", views.new_page, name="new_page"),
     path("wiki/<str:title>/edit/", views.edit_page, name="edit"),
