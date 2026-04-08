@@ -192,7 +192,7 @@ def random_page(request: HttpRequest):
     if referer:
         # This is to avoid repeating the previous entry
         path = urlparse(referer).path
-        if "/wiki/" in path:
+        if "wiki/" in path:
             previous_title = referer.split("/")[-1]
             try:  # Just in case
                 titles.remove(previous_title)
