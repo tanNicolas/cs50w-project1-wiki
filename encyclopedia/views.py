@@ -181,6 +181,8 @@ def edit_page(request: HttpRequest, title: str):
         updated_content = (
             f"# {title}\n\n{updated_content}"  # To keep the same format across
         )
+    if title.islower():
+        title = title.capitalize()
     util.save_entry(title, updated_content)
     messages.add_message(request, messages.SUCCESS, f"<b>{title}</b> entry updated.")
     return redirect("entry", title=title)
