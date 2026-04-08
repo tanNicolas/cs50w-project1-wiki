@@ -1,0 +1,3 @@
+# Linux
+
+Linux is a family of open source Unix-like operating systems based on the Linux kernel, a kernel first released on 17 September 1991, by Linus Torvalds.Linux is typically packaged as a Linux distribution (a.k.a distro), which includes the kernel and supporting system software and libraries – most of which are provided by third parties – to create a complete operating system. Linux was originally designed as a clone of Unix and is released under the copyleft GPL license.
