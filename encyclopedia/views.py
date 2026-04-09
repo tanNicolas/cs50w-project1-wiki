@@ -17,6 +17,7 @@ class NewEntryForm(forms.Form):
     content = forms.CharField(
         label="Content",
         widget=forms.Textarea(),
+        required=True,
     )
 
 
@@ -24,6 +25,7 @@ class EditEntryForm(forms.Form):
     content = forms.CharField(
         label="Content",
         widget=forms.Textarea(),
+        required=True,
     )
 
 
@@ -134,7 +136,7 @@ def new_page(request: HttpRequest):
         re.IGNORECASE,
     )
     if not content_is_titled:
-        content = f"# {title}\n\n{content}"  # To keep the same format across
+        content = f"# {title}\n\n{content}"  # To keep the same format of the initial md files across
     util.save_entry(title=title, content=content)
     messages.add_message(
         request,
@@ -178,9 +180,7 @@ def edit_page(request: HttpRequest, title: str):
         re.IGNORECASE,
     )
     if not content_is_titled:
-        updated_content = (
-            f"# {title}\n\n{updated_content}"  # To keep the same format across
-        )
+        updated_content = f"# {title}\n\n{updated_content}"  # To keep the same format of the initial md files across
     if title.islower():
         title = title.capitalize()
     util.save_entry(title, updated_content)
@@ -195,14 +195,14 @@ def random_page(request: HttpRequest):
         title = random.choice(titles)
         return redirect("entry", title=title)
 
-    # This is to avoid repeating the previous entry
+    # If coming from a wiki page let's try to not go to that same page
     path = urlparse(referer).path
     title_match = re.search(rf"\/+wiki\/(.+)\/+", path, re.IGNORECASE)
     title = title_match.group(1) if title_match else None
     if not title:
         title = random.choice(titles)
         return redirect("entry", title=title)
-    title = unquote(title)
+    title = unquote(title)  # <-- "%20" to " "
     try:  # Just in case
         titles.remove(title)
     except ValueError:
