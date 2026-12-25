@@ -7,11 +7,11 @@ authors = [
     { name = "Nicolas Gaete Tan", email = "niko.gtan@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "django>=6.1.4",
+    "django-stubs>=6.1.3",
+    "markdown>=3.11.5",
+]
 
 [project.scripts]
 cs50w-project1-wiki = "cs50w_project1_wiki:main"
-
-[build-system]
-requires = ["uv_build>=0.12.3,<0.13.0"]
-build-backend = "uv_build"
