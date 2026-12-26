@@ -2,7 +2,7 @@
 
 A wiki encyclopedia with Markdown support, built with Django as part of
 [CS50's Web Programming with Python and JavaScript](https://cs50.harvard.edu/web/).  
-You can visit a deployment on AWS Lightsail [here](https://django-wiki.0h9rah8ctatb4.sa-east-1.cs.amazonlightsail.com/)
+You can visit a hosted version on AWS Lightsail [here](https://django-wiki.0h9rah8ctatb4.sa-east-1.cs.amazonlightsail.com/).
 
 > **Specification:** <https://cs50.harvard.edu/web/projects/1/wiki/>
 
@@ -94,7 +94,8 @@ python manage.py runserver
 
 Then visit <http://localhost:8000>.
 
-A secret key is required — put one in a `.env` file in the project root:
+`DJANGO_SECRET_KEY` is read from `.env` in the project root and falls back to
+`placeholder` for local development. For anything public, set a real one:
 
 ```
 DJANGO_SECRET_KEY=your-own-random-secret-key
@@ -108,16 +109,20 @@ python manage.py createsuperuser
 
 ### Deployment
 
-The app is deployed with Docker behind gunicorn, serving static files with
-whitenoise:
+The app runs behind gunicorn, serving static files with whitenoise. It can also
+be run with Docker (the container runs `migrate` on start-up, so the SQLite
+database is created automatically):
 
 ```bash
 docker build -t django-wiki .
-docker run -p 8000:8000 -e DJANGO_SECRET_KEY="$DJANGO_SECRET_KEY" django-wiki
+docker run -p 8000:8000 django-wiki
 ```
 
-The container runs `migrate` on start-up, so the SQLite database is created
-automatically.
+In production, pass a real secret key instead of the local fallback:
+
+```bash
+docker run -p 8000:8000 -e DJANGO_SECRET_KEY="$DJANGO_SECRET_KEY" django-wiki
+```
 
 ## Specification checklist
 
