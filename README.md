@@ -1,8 +1,8 @@
 # CS50W Project 1 — Wiki
 
 A wiki encyclopedia with Markdown support, built with Django as part of
-[CS50's Web Programming with Python and JavaScript ↗](https://cs50.harvard.edu/web/).  
-You can visit a deployment on AWS Lightsail [here ↗](https://django-wiki.0h9rah8ctatb4.sa-east-1.cs.amazonlightsail.com/)
+[CS50's Web Programming with Python and JavaScript](https://cs50.harvard.edu/web/).  
+You can visit a deployment on AWS Lightsail [here](https://django-wiki.0h9rah8ctatb4.sa-east-1.cs.amazonlightsail.com/)
 
 > **Specification:** <https://cs50.harvard.edu/web/projects/1/wiki/>
 
@@ -121,7 +121,7 @@ automatically.
 
 ## Specification checklist
 
-Per the [official specs ↗](https://cs50.harvard.edu/web/projects/1/wiki/):
+Per the [official specs](https://cs50.harvard.edu/web/projects/1/wiki/):
 
 - [x] **Homepage** — lists all wiki pages, each linking to its entry.
 - [x] **Create** — `/new-page/` publishes a new page, saved as Markdown.
