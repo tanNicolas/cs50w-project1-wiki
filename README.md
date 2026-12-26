@@ -1,17 +1,16 @@
 # CS50W Project 1 — Wiki
 
 A wiki encyclopedia with Markdown support, built with Django as part of
-<a href="https://cs50.harvard.edu/web/" target="_blank" rel="noopener noreferrer">CS50's Web Programming with Python and JavaScript</a>.  
-You can visit a deployment on AWS Lightsail
-<a href="https://django-wiki.0h9rah8ctatb4.sa-east-1.cs.amazonlightsail.com/" target="_blank" rel="noopener noreferrer">here</a>.
+[CS50's Web Programming with Python and JavaScript ↗](https://cs50.harvard.edu/web/).  
+You can visit a deployment on AWS Lightsail [here ↗](https://django-wiki.0h9rah8ctatb4.sa-east-1.cs.amazonlightsail.com/)
 
-> **Specification:** <a href="https://cs50.harvard.edu/web/projects/1/wiki/" target="_blank" rel="noopener noreferrer"><https://cs50.harvard.edu/web/projects/1/wiki/></a>
+> **Specification:** <https://cs50.harvard.edu/web/projects/1/wiki/>
 
 ## Demo
 
 A video is **required** by the course
 
-<a href="https://www.youtube.com/watch?v=lf18udRcDvY" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/lf18udRcDvY/0.jpg" alt="django-wiki"></a>
+<a href="https://www.youtube.com/watch?v=lf18udRcDvY"><img src="https://img.youtube.com/vi/lf18udRcDvY/0.jpg" alt="django-wiki"></a>
 
 ## Features
 
@@ -69,7 +68,7 @@ Every route is listed below:
 | `entries/`                                      | The wiki content — one Markdown file per page         |
 | `Dockerfile`                                    | Production image (gunicorn + whitenoise)              |
 | `requirements.txt`, `pyproject.toml`, `uv.lock` | Dependencies                                          |
-| `.env`                                          | Local secrets (git-ignored, never committed)          |
+| `.env`                                          | Local secrets (git-ignored)                           |
 | `db.sqlite3`                                    | Local SQLite database (git-ignored)                   |
 
 ## Usage
@@ -93,7 +92,7 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Then visit <a href="http://localhost:8000" target="_blank">http://localhost:8000</a>.
+Then visit <http://localhost:8000>.
 
 A secret key is required — put one in a `.env` file in the project root:
 
@@ -122,7 +121,7 @@ automatically.
 
 ## Specification checklist
 
-Per the <a href="https://cs50.harvard.edu/web/projects/1/wiki/" target="_blank" rel="noopener noreferrer">official specs</a>:
+Per the [official specs ↗](https://cs50.harvard.edu/web/projects/1/wiki/):
 
 - [x] **Homepage** — lists all wiki pages, each linking to its entry.
 - [x] **Create** — `/new-page/` publishes a new page, saved as Markdown.
