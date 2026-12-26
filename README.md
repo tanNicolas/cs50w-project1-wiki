@@ -1,16 +1,17 @@
 # CS50W Project 1 — Wiki
 
 A wiki encyclopedia with Markdown support, built with Django as part of
-[CS50's Web Programming with Python and JavaScript](https://cs50.harvard.edu/web/).  
-You can visit a deployment on AWS Lightsail [here](https://django-wiki.0h9rah8ctatb4.sa-east-1.cs.amazonlightsail.com/).
+<a href="https://cs50.harvard.edu/web/" target="_blank" rel="noopener noreferrer">CS50's Web Programming with Python and JavaScript</a>.  
+You can visit a deployment on AWS Lightsail
+<a href="https://django-wiki.0h9rah8ctatb4.sa-east-1.cs.amazonlightsail.com/" target="_blank" rel="noopener noreferrer">here</a>.
 
-> **Specification:** <https://cs50.harvard.edu/web/projects/1/wiki/>
+> **Specification:** <a href="https://cs50.harvard.edu/web/projects/1/wiki/" target="_blank" rel="noopener noreferrer"><https://cs50.harvard.edu/web/projects/1/wiki/></a>
 
 ## Demo
 
 A video is **required** by the course
 
-[![Project1](https://img.youtube.com/vi/lf18udRcDvY/0.jpg)](https://www.youtube.com/watch?v=lf18udRcDvY)
+<a href="https://www.youtube.com/watch?v=lf18udRcDvY" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/lf18udRcDvY/0.jpg" alt="django-wiki"></a>
 
 ## Features
 
@@ -28,15 +29,15 @@ A video is **required** by the course
 
 Every route is listed below:
 
-| Route                     | Purpose                                    |
-| ------------------------- | ------------------------------------------ |
-| `/`                       | Homepage listing all pages                 |
-| `/wiki/`                   | Redirect to the homepage                   |
-| `/wiki/<title>/`           | View an entry                              |
-| `/wiki/<title>/edit/`      | Edit an entry                              |
-| `/search/?q=<query>`       | Search page titles                         |
-| `/new-page/`               | Create a new page                          |
-| `/random/`                 | Open a random page                         |
+| Route                 | Purpose                    |
+| --------------------- | -------------------------- |
+| `/`                   | Homepage listing all pages |
+| `/wiki/`              | Redirect to the homepage   |
+| `/wiki/<title>/`      | View an entry              |
+| `/wiki/<title>/edit/` | Edit an entry              |
+| `/search/?q=<query>`  | Search page titles         |
+| `/new-page/`          | Create a new page          |
+| `/random/`            | Open a random page         |
 
 ### Design decisions
 
@@ -53,23 +54,23 @@ Every route is listed below:
 
 ## Files
 
-| Path                                          | Purpose                                                 |
-| --------------------------------------------- | ------------------------------------------------------- |
-| `manage.py`                                   | Django management entry point                          |
-| `wiki/settings.py`                            | Settings, secret key and static files                  |
-| `wiki/urls.py`                                | Root URLconf (mounts `admin/` and the app)             |
-| `wiki/wsgi.py`, `wiki/asgi.py`                | WSGI/ASGI entry points used by gunicorn                |
-| `encyclopedia/views.py`                       | All views: index, entry, search, create, edit, random  |
-| `encyclopedia/util.py`                        | Storage helpers for reading and writing entries        |
-| `encyclopedia/urls.py`                        | App routes                                              |
-| `encyclopedia/models.py`                      | Empty — entries live on disk                            |
-| `encyclopedia/templates/encyclopedia/`        | `layout`, `index`, `entry`, `edit`, `new-page`, …      |
-| `encyclopedia/static/encyclopedia/`           | `styles.css` and `favicon.svg`                         |
-| `entries/`                                    | The wiki content — one Markdown file per page          |
-| `Dockerfile`                                  | Production image (gunicorn + whitenoise)               |
-| `requirements.txt`, `pyproject.toml`, `uv.lock` | Dependencies                                           |
-| `.env`                                        | Local secrets (git-ignored, never committed)           |
-| `db.sqlite3`                                  | Local SQLite database (git-ignored)                    |
+| Path                                            | Purpose                                               |
+| ----------------------------------------------- | ----------------------------------------------------- |
+| `manage.py`                                     | Django management entry point                         |
+| `wiki/settings.py`                              | Settings, secret key and static files                 |
+| `wiki/urls.py`                                  | Root URLconf (mounts `admin/` and the app)            |
+| `wiki/wsgi.py`, `wiki/asgi.py`                  | WSGI/ASGI entry points used by gunicorn               |
+| `encyclopedia/views.py`                         | All views: index, entry, search, create, edit, random |
+| `encyclopedia/util.py`                          | Storage helpers for reading and writing entries       |
+| `encyclopedia/urls.py`                          | App routes                                            |
+| `encyclopedia/models.py`                        | Empty — entries live on disk                          |
+| `encyclopedia/templates/encyclopedia/`          | `layout`, `index`, `entry`, `edit`, `new-page`, …     |
+| `encyclopedia/static/encyclopedia/`             | `styles.css` and `favicon.svg`                        |
+| `entries/`                                      | The wiki content — one Markdown file per page         |
+| `Dockerfile`                                    | Production image (gunicorn + whitenoise)              |
+| `requirements.txt`, `pyproject.toml`, `uv.lock` | Dependencies                                          |
+| `.env`                                          | Local secrets (git-ignored, never committed)          |
+| `db.sqlite3`                                    | Local SQLite database (git-ignored)                   |
 
 ## Usage
 
@@ -92,7 +93,7 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Then visit <http://localhost:8000>.
+Then visit <a href="http://localhost:8000" target="_blank">http://localhost:8000</a>.
 
 A secret key is required — put one in a `.env` file in the project root:
 
@@ -121,7 +122,7 @@ automatically.
 
 ## Specification checklist
 
-Per the [official spec](https://cs50.harvard.edu/web/projects/1/wiki/):
+Per the <a href="https://cs50.harvard.edu/web/projects/1/wiki/" target="_blank" rel="noopener noreferrer">official specs</a>:
 
 - [x] **Homepage** — lists all wiki pages, each linking to its entry.
 - [x] **Create** — `/new-page/` publishes a new page, saved as Markdown.
