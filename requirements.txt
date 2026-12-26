@@ -2,7 +2,12 @@ asgiref==3.14.0
 django==6.1.4
 django-stubs==6.1.4
 django-stubs-ext==6.1.4
+dotenv==0.9.9
+gunicorn==27.0.1
+markdown==3.11.5
 markdown2==2.5.6
+python-dotenv==1.2.4
 sqlparse==0.6.1
 types-pyyaml==6.0.12.20261223
 typing-extensions==4.16.0
+whitenoise==6.12.0
