@@ -112,3 +112,5 @@ pip-log.txt
 .scrapy
 .webassets-cache
 .env
+
+/staticfiles
