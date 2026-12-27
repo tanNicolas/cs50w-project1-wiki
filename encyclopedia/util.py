@@ -40,14 +40,15 @@ def get_entry(title):
 # Could've added this on views.py but I thought here would make more sense
 def get_correctly_cased_title(title: str):
     """
-    Given a title looks for the correct casing from 3 alternatives
-    lowercased, uppercased or capitalized.
+    Given a title looks for the correct casing from 4 alternatives
+    lowercased, uppercased, capitalized or titled.
     If no match is found returns None.
     """
     title_lookups = (
         title.upper(),
         title.lower(),
         title.capitalize(),
+        title.title(),
     )
     return next(
         (t for t in title_lookups if get_entry(t)),

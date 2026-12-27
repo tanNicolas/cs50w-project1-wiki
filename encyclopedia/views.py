@@ -1,6 +1,6 @@
 import re
 import random
-from urllib.parse import urlparse, unquote
+from urllib.parse import urlparse, unquote, quote
 
 import markdown2
 from django import forms
@@ -114,6 +114,7 @@ def new_page(request: HttpRequest):
     content = posted_form.cleaned_data["content"]
     entries = util.list_entries()
     entries_lower = [e.lower() for e in entries]
+    title = re.sub(r"[^A-Za-z0-9\-_~ ]", "", title.strip()) # strip title and allow only unreserved and space chars
     if title.lower() in entries_lower:
         correct_title = util.get_correctly_cased_title(title)
         url = reverse("entry", kwargs={"title": correct_title})
@@ -129,7 +130,7 @@ def new_page(request: HttpRequest):
             {"form": posted_form},
         )
     if title.islower():
-        title = title.capitalize()  # Default to capitalized
+        title = title.title()  # Default to titled
     content_is_titled = re.match(
         rf"#\s{title}[\r?\n]+",
         content,
